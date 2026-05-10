@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Reproductor MP3 Retro</title>
+    <head>
+    <!-- Otras etiquetas como el título -->
+    <link rel="stylesheet" href="la prueba.css">
+</head>
+    <style>
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .player-container {
+            background: linear-gradient(145deg, #333, #111);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 5px 5px 15px #000;
+            width: 300px;
+            text-align: center;
+            border: 2px solid #444;
+        }
+
+        .screen {
+            background-color: #9dbb12; /* Color verde LCD clásico */
+            color: #222;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            height: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-weight: bold;
+            border: inset 3px #555;
+        }
+
+        .controls button {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 2px 2px 5px #000;
+        }
+
+        .controls button:active {
+            box-shadow: inset 2px 2px 5px #000;
+        }
+
+        #track-name {
+            font-size: 0.9em;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="player-container">
+    <div class="screen">
+        <div id="status">DETENIDO</div>
+        <div id="track-name">Cargar archivo...</div>
+    </div>
+
+    <!-- El elemento de audio oculto -->
+    <audio id="audio-element">
+        <source src="tu-cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <div class="controls">
+        <button onclick="playAudio()">▶</button>
+        <button onclick="pauseAudio()">||</button>
+        <button onclick="stopAudio()">■</button>
+    </div>
+    
+    <input type="file" id="upload" accept="audio/*" style="margin-top: 15px; color: white; font-size: 10px;">
+</div>
+
+<script>
+    const audio = document.getElementById('audio-element');
+    const statusText = document.getElementById('status');
+    const trackName = document.getElementById('track-name');
+    const upload = document.getElementById('upload');
+
+    // Cargar música local
+    upload.addEventListener('change', function(e){
+        const file = e.target.files[0];
+        const url = URL.createObjectURL(file);
+        audio.src = url;
+        trackName.innerText = file.name;
+    });
+
+    function playAudio() {
+        audio.play();
+        statusText.innerText = "REPRODUCIENDO";
+    }
+
+    function pauseAudio() {
+        audio.pause();
+        statusText.innerText = "PAUSADO";
+    }
+
+    function stopAudio() {
+        audio.pause();
+        audio.currentTime = 0;
+        statusText.innerText = "DETENIDO";
+    }
+</script>
+<div class="player-container">
+        <!-- Contenido del reproductor -->
+    </div>
+    <!-- AQUÍ SE CONECTA EL JAVASCRIPT -->
+    <script src="prueba.js"></script>
+</body>
+</html>
